@@ -1062,42 +1062,12 @@ window.addEventListener("load", function () {
       Continue with Google
     </button>
 
-    <button onclick="loginWithPhone()">
-      Continue with Phone Number
-    </button>
-    
-  <input
-  type="tel"
-  id="phoneNumber"
-  placeholder="Enter phone number (+91...)"
-  autocomplete="tel"
-/>
-
-<button onclick="sendPhoneOTP()">
-  Send OTP
-</button>
-
-<input
-  type="text"
-  id="otpCode"
-  placeholder="Enter OTP"
-  inputmode="numeric"
-  autocomplete="one-time-code"
-/>
-
-<button onclick="verifyPhoneOTP()">
-  Verify OTP
-</button>  
-<div id="recaptcha-container"></div>
-    <p id="loginMessage"></p>
   </div>
 </div>
-  
 <header>
 <h1> PREPX</h1>
 <div class="muted">Practice Today • Improve Every Day</div>
 </header>
-
 
 <section id="home">
   <div class="hero">
@@ -1998,8 +1968,6 @@ import {
   getAuth,
   GoogleAuthProvider,
   signInWithPopup,
-  signInWithPhoneNumber,
-  RecaptchaVerifier,
   onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-auth.js";
 
@@ -2027,70 +1995,6 @@ window.loginWithGoogle = async function () {
   try {
     showMessage("Opening Google sign-in...");
     await signInWithPopup(auth, googleProvider);
-  } catch (error) {
-    showMessage(error.message);
-  }
-};
-
-window.loginWithPhone = function () {
-  document.getElementById("phoneNumber").focus();
-  showMessage("Enter your phone number with country code, e.g. +91...");
-};
-
-window.sendPhoneOTP = async function () {
-  try {
-    const phone = document.getElementById("phoneNumber").value.trim();
-
-    if (!/^\+[1-9]\d{7,14}$/.test(phone)) {
-      showMessage("Enter a valid number with country code, e.g. +91...");
-      return;
-    }
-
-    showMessage("Verifying...");
-
-    if (!recaptchaVerifier) {
-      recaptchaVerifier = new RecaptchaVerifier(
-        auth,
-        "recaptcha-container",
-        { size: "normal" }
-      );
-    }
-
-    await recaptchaVerifier.render();
-
-    confirmationResult = await signInWithPhoneNumber(
-      auth,
-      phone,
-      recaptchaVerifier
-    );
-
-    showMessage("OTP sent! Please check your phone.");
-  } catch (error) {
-    showMessage(error.message);
-
-    if (recaptchaVerifier) {
-      recaptchaVerifier.clear();
-      recaptchaVerifier = null;
-    }
-  }
-};
-
-window.verifyPhoneOTP = async function () {
-  try {
-    const otp = document.getElementById("otpCode").value.trim();
-
-    if (!confirmationResult) {
-      showMessage("Please request an OTP first.");
-      return;
-    }
-
-    if (!/^\d{6}$/.test(otp)) {
-      showMessage("Enter the 6-digit OTP.");
-      return;
-    }
-
-    await confirmationResult.confirm(otp);
-    showMessage("Login successful!");
   } catch (error) {
     showMessage(error.message);
   }
