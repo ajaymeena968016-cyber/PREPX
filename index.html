@@ -1065,6 +1065,9 @@ window.addEventListener("load", function () {
 <p id="loginMessage" class="muted"></p>
   </div>
 </div>
+<button id="logoutBtn" onclick="logoutUser()" style="display:none;">
+  Logout
+</button>
 <header>
 <h1> PREPX</h1>
 <div class="muted">Practice Today • Improve Every Day</div>
@@ -2001,15 +2004,20 @@ window.loginWithGoogle = async function () {
   }
 };
 
+
 onAuthStateChanged(auth, (user) => {
   const loginScreen = document.getElementById("loginScreen");
+  const logoutBtn = document.getElementById("logoutBtn");
 
   if (user) {
     loginScreen.style.display = "none";
+    if (logoutBtn) logoutBtn.style.display = "block";
   } else {
     loginScreen.style.display = "flex";
+    if (logoutBtn) logoutBtn.style.display = "none";
   }
 });
+
 </script>
 </body>
 </html>
