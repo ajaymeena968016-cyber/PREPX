@@ -1972,7 +1972,8 @@ import {
   getAuth,
   GoogleAuthProvider,
   signInWithPopup,
-  onAuthStateChanged
+  onAuthStateChanged,
+  signout
 } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-auth.js";
 
 const firebaseConfig = {
@@ -2003,7 +2004,14 @@ window.loginWithGoogle = async function () {
     showMessage(error.message);
   }
 };
-
+  
+window.logoutUser = async function () {
+  try {
+    await signOut(auth);
+  } catch (error) {
+    showMessage("Logout Error: " + error.message);
+  }
+};
 
 onAuthStateChanged(auth, (user) => {
   const loginScreen = document.getElementById("loginScreen");
